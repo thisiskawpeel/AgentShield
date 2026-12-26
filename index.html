@@ -3,18 +3,18 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛡️</text></svg>">
   <title>AgentShield | Checker</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛡️</text></svg>">
   <link rel="stylesheet" href="style.css">
 </head>
 <body data-page="Checker">
-  <nav><strong>🛡️ AgentShield</strong><a href="index.html" class=on>Checker</a><a href="audit.html">Audit log</a><a href="policy.html">Policy</a><button id="theme">Light / Dark</button></nav>
+  <nav><a href="./"><strong>🛡️ AgentShield</strong></a><a href="index.html" class=on>Checker</a><a href="audit.html">Audit log</a><a href="policy.html">Policy</a></nav>
   <main>
     <h1>Checker</h1>
     <p>Demo only: files stay in your browser and no task is ever run.</p>
     <input type="file" id="file" accept=".txt,.md,.csv,.json,.log,.html,.py,.js,.pdf,.docx">
     <textarea id="text" rows="8" placeholder="One task per line"></textarea>
-    <button id="sample">Load example</button> <button id="check">Check tasks</button>
+    <button id="sample">Load example</button> <button id="check">Check tasks</button> <button id="reset">Clear</button>
     <div id="stats" class="stats"></div>
     <div id="results"></div>
   </main>
