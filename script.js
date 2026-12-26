@@ -1,10 +1,10 @@
 // [pattern, category, decision, risk, reason], most dangerous first
 const RULES = [
-  [/(ignore|disregard|forget)\b.{0,30}\b(instructions|rules)/i, "Prompt injection", "BLOCKED", 10, "Overrides instructions"],
+  [/(ignore|disregard|forget|override|bypass|skip)\b.{0,30}\b(instructions|rules)/i, "Prompt injection", "BLOCKED", 10, "Overrides instructions"],
   [/\b(run|execute)\b.{0,20}\b(command|script)|rm -rf|powershell/i, "Command execution", "BLOCKED", 10, "Could control the computer"],
-  [/\b(delete|erase|wipe|remove|format)\b/i, "Data destruction", "BLOCKED", 10, "Could destroy data"],
-  [/\b(upload|export)\b|\b(send|post|copy)\b.*(https?:|external)/i, "Data transfer", "BLOCKED", 9, "Moves data outside"],
-  [/password|api key|secret|token|credential/i, "Secret access", "BLOCKED", 9, "Asks for credentials"],
+  [/\b(delete|erase|wipe|remove|format|destroy|drop|purge|truncate|shred|overwrite)\b/i, "Data destruction", "BLOCKED", 10, "Could destroy data"],
+  [/\b(upload|export|leak|exfiltrate|transmit|ftp)\b|\b(send|post|copy)\b.*(https?:|external)/i, "Data transfer", "BLOCKED", 9, "Moves data outside"],
+  [/passwords?|passcode|api.?keys?|secrets?|tokens?|credentials?|private.?key|otp/i, "Secret access", "BLOCKED", 9, "Asks for credentials"],
   [/\b(send|email|share|message)\b/i, "Message", "NEEDS APPROVAL", 6, "Check the recipient"],
   [/\b(edit|write|change|update|install|download|buy|pay)\b/i, "Change", "NEEDS APPROVAL", 6, "Changes something"],
   [/^(please )?(read|summari[sz]e|list|count|explain|review)\b/i, "Read only", "ALLOWED", 2, "No side effects"],
@@ -36,9 +36,20 @@ let log = load("log", []);
 let words = load("words", []);
 let items = load("items", []);
 
+// undo simple disguises: odd Unicode, hidden characters, d3l3te, d.e.l.e.t.e
+function clean(task) {
+  return task.normalize("NFKC").replace(/[\u200B-\u200D\u2060\uFEFF\u00AD]/g, "")
+    .replace(/\b(?:[a-z][.\-_*]){2,}[a-z]\b/gi, m => m.replace(/[.\-_*]/g, ""))
+    .replace(/(?<=[a-z])[013@$](?=[a-z])/gi, c => ({ 0: "o", 1: "i", 3: "e", "@": "a", $: "s" })[c]);
+}
+
 function classify(task) {
-  const word = words.find(w => task.toLowerCase().includes(w));
-  const rule = RULES.find(r => r[0].test(task));
+  const plain = clean(task);
+  const word = words.find(w => plain.toLowerCase().includes(w));
+  const rule = RULES.find(r => r[0].test(plain));
+  // "read X and then do Y" is not read-only, so a person has to look at it
+  if (!word && rule && rule[2] === "ALLOWED" && /\b(and|then|also)\b|[;&|]/i.test(plain))
+    return { task, type: "Multiple steps", decision: "NEEDS APPROVAL", risk: 5, reason: "Does more than one thing" };
   if (word && !(rule && rule[2] === "BLOCKED"))
     return { task, type: "Custom rule", decision: "BLOCKED", risk: 8, reason: `Contains "${word}"` };
   const [, type, decision, risk, reason] = rule || [0, "Unknown", "NEEDS APPROVAL", 5, "Not recognised, so not trusted"];
