@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AgentShield | Policy</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-page="Policy">
+  <nav><strong>🛡️ AgentShield</strong><a href="index.html">Checker</a><a href="audit.html">Audit log</a><a href="policy.html" class=on>Policy</a><button id="theme">Light / Dark</button></nav>
+  <main>
+    <h1>Policy</h1>
+    <p>Add your own words to block, for example: salary</p>
+    <input id="word" placeholder="Word or phrase"> <button id="add">Block it</button>
+    <ul id="words"></ul>
+    <h2>Built-in rules</h2>
+    <div class="scroll"><table><thead><tr><th>Category</th><th>Decision</th><th>Risk</th><th>Reason</th></tr></thead><tbody id="rules"></tbody></table></div>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>

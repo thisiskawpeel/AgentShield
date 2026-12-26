@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AgentShield | Checker</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-page="Checker">
+  <nav><strong>🛡️ AgentShield</strong><a href="index.html" class=on>Checker</a><a href="audit.html">Audit log</a><a href="policy.html">Policy</a><button id="theme">Light / Dark</button></nav>
+  <main>
+    <h1>Checker</h1>
+    <p>Demo only: files stay in your browser and no task is ever run.</p>
+    <input type="file" id="file" accept=".txt,.md,.csv,.json,.log,.html,.py,.js,.pdf,.docx">
+    <textarea id="text" rows="8" placeholder="One task per line"></textarea>
+    <button id="sample">Load example</button> <button id="check">Check tasks</button>
+    <div id="stats" class="stats"></div>
+    <div id="results"></div>
+  </main>
+  <script src="lib/pdf.min.js"></script>
+  <script src="lib/pdf.worker.min.js"></script>
+  <script src="lib/mammoth.browser.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

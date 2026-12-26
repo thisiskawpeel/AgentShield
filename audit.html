@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AgentShield | Audit log</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-page="Audit log">
+  <nav><strong>🛡️ AgentShield</strong><a href="index.html">Checker</a><a href="audit.html" class=on>Audit log</a><a href="policy.html">Policy</a><button id="theme">Light / Dark</button></nav>
+  <main>
+    <h1>Audit log</h1>
+    <input type="search" id="search" placeholder="Search the log">
+    <button id="export">Download CSV</button> <button id="clear">Clear log</button>
+    <div class="scroll"><table><thead><tr><th>ID</th><th>Time</th><th>Task</th><th>Decision</th><th>Risk</th></tr></thead><tbody id="log"></tbody></table></div>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
