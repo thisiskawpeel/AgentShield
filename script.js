@@ -821,13 +821,20 @@ function drawWords() {
   });
 }
 
-// Setup: theme on every page, then only what the current page needs
-document.documentElement.classList.toggle("dark", load("dark", false));
-$("theme").onclick = () => save("dark", document.documentElement.classList.toggle("dark"));
+// Setup: only what the current page needs
 
 const page = document.body.dataset.page;
 if (page === "Checker") {
   $("check").onclick = check;
+  // empties the page; the audit log is kept
+  $("reset").onclick = () => {
+    items = [];
+    save("items", items);
+    $("text").value = "";
+    $("file").value = "";
+    $("results").textContent = "";
+    $("stats").textContent = "";
+  };
   $("sample").onclick = () => { $("text").value = SAMPLE; check(); };
   $("file").onchange = async e => {
     const file = e.target.files[0];
